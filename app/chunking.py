@@ -9,4 +9,26 @@ def chunk_text(text: str, size: int = 50, overlap: int = 10) -> list[str]:
     - Empty or whitespace-only text returns [].
     - Raise ValueError if size <= 0, overlap < 0, or overlap >= size.
     """
-    raise NotImplementedError
+    if size <= 0:
+        raise ValueError("size must be positive")
+    if overlap < 0:
+        raise ValueError("overlap must be non-negative")
+    if overlap >= size:
+        raise ValueError("overlap must be smaller than size")
+
+    words = text.split()
+    if not words:
+        return []
+
+    chunks: list[str] = []
+    step = size - overlap
+    start = 0
+
+    while start < len(words):
+        end = start + size
+        chunks.append(" ".join(words[start:end]))
+        if end >= len(words):
+            break
+        start += step
+
+    return chunks

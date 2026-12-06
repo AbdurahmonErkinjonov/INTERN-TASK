@@ -1,0 +1,4 @@
+- Design: Kept `InMemoryStore` scoped inside `create_app()` so every app instance is isolated, and separated chunking, Pydantic schemas, and storage from FastAPI route wiring.
+- Tradeoffs: Brute-force dot-product scan over all stored chunks is simple and fast for small in-memory datasets without adding external vector dependencies.
+- Next steps with more time: Add persistence (e.g., SQLite/pgvector), batch embedding support, configurable chunking parameters per ingest, and async request handling for real LLM/embedding APIs.
+- AI tools used: Antigravity (Gemini) for implementation assistance, edge-case review, and test generation.
